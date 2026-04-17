@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoBrake - Advanced Vehicle Safety System</title>
+    <meta name="description" content="Automatic Braking System with ESP32 Webcam & Proximity Sensors">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-effect">
+        <div class="nav-container">
+            <h1 class="logo">Auto<span>Brake</span></h1>
+            <ul class="nav-links">
+                <li><a href="#showcase" class="active">Showcase</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#dashboard" class="nav-btn">Live Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Landing/Showcase Section -->
+    <header id="showcase" class="hero-section">
+        <div class="hero-content">
+            <h2 class="hero-title">Intelligent Collision Avoidance for the Future.</h2>
+            <p class="hero-subtitle">Utilizing ESP32 Webcams, OpenCV, and high-precision Proximity Sensors to instantly detect obstacles and halt vehicles safely.</p>
+            <div class="hero-cta">
+                <a href="#dashboard" class="cta-primary">View Live Metrics <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#how-it-works" class="cta-secondary">Explore Tech</a>
+            </div>
+        </div>
+        <div class="hero-graphics">
+            <!-- decorative abstract elements representing radar/vision -->
+            <div class="radar-ping"></div>
+            <div class="radar-ping delay"></div>
+            <div class="car-wireframe">
+                <i class="fa-solid fa-car-side"></i>
+                <div class="sensor-beam"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="info-section">
+        <div class="section-container">
+            <h3 class="section-title">System Architecture</h3>
+            <div class="features-grid">
+                
+                <div class="feature-card glass-effect">
+                    <div class="card-icon"><i class="fa-solid fa-eye"></i></div>
+                    <h4>Computer Vision</h4>
+                    <p>ESP32 Webcam streams real-time data to OpenCV algorithms to classify and detect sudden obstacles accurately.</p>
+                </div>
+
+                <div class="feature-card glass-effect">
+                    <div class="card-icon"><i class="fa-solid fa-wave-square"></i></div>
+                    <h4>Proximity Sensing</h4>
+                    <p>High-speed ultrasonic and IR sensors measure exact distances, ensuring double-layer reliability when an object appears.</p>
+                </div>
+
+                <div class="feature-card glass-effect">
+                    <div class="card-icon"><i class="fa-solid fa-stop"></i></div>
+                    <h4>Automated Braking</h4>
+                    <p>Upon positive target verification within critical range, the motor controller triggers immediate deceleration to a full stop.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Dashboard Section -->
+    <section id="dashboard" class="dashboard-section">
+        <div class="section-container">
+            <h3 class="section-title dashboard-title">
+                Hardware Telemetry 
+                <span class="live-indicator"><span class="dot"></span>LIVE</span>
+            </h3>
+            
+            <div class="dashboard-grid">
+                
+                <!-- Live Simulation Card -->
+                <div class="dash-card simulation-card glass-effect">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-desktop"></i> Live AutoBrake Simulation</h4>
+                    </div>
+                    <div class="simulation-container" id="simulation-container">
+                        <div class="sim-sky"></div>
+                        <div class="sim-road">
+                            <div class="sim-lines"></div>
+                        </div>
+                        <div class="sim-car" id="sim-car">
+                            <i class="fa-solid fa-car-side"></i>
+                            <div class="sim-sensor-beam"></div>
+                            <div class="sim-vision-cone"></div>
+                            <div class="sim-brake-light hidden" id="sim-brake-light"></div>
+                        </div>
+                        <div class="sim-obstacle" id="sim-obstacle">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Camera Feed -->
+                <div class="dash-card camera-card glass-effect">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-video"></i> ESP32 OpenCV Feed</h4>
+                        <span class="status online">Stream Active</span>
+                    </div>
+                    <div class="camera-feed-container">
+                        <!-- Placeholder for actual MJPEG stream from ESP32 -->
+                        <div class="feed-overlay">
+                            <i class="fa-solid fa-expand capture-corners top-left"></i>
+                            <i class="fa-solid fa-expand capture-corners top-right"></i>
+                            <i class="fa-solid fa-expand capture-corners bottom-left"></i>
+                            <i class="fa-solid fa-expand capture-corners bottom-right"></i>
+                            <div class="target-box hidden" id="target-box">
+                                <span class="target-label" id="target-label">OBJECT DETECTED</span>
+                            </div>
+                        </div>
+                        <!-- Using a nice placeholder image simulating camera noise until real feed -->
+                        <div class="placeholder-stream">
+                            <span>Awaiting ESP32 Connection...</span>
+                        </div>
+                    </div>
+
+                    <!-- Recent Detections -->
+                    <div class="recent-detections">
+                        <h5>Recent Detections:</h5>
+                        <div class="thumbnails-tray" id="thumbnails-tray">
+                            <!-- snapshots go here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Widgets -->
+                <div class="dash-sidebar">
+                    
+
+
+                    <!-- Braking Status -->
+                    <div class="dash-card status-card glass-effect safe" id="card-status">
+                        <div class="status-icon"><i id="icon-status" class="fa-solid fa-shield-check"></i></div>
+                        <div class="status-info">
+                            <h5>System Status</h5>
+                            <h2 id="text-status">CLEAR</h2>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AutoBrake Project. All systems nominal.</p>
+    </footer>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
+  
