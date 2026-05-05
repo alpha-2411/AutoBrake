@@ -49,7 +49,7 @@ AutoBrake is designed as a **two-pipeline system**:
 - IR Proximity Sensor
 - L298N Motor Driver
 - DC Motors + Wheels
-- Li-Po Battery (7.4V)
+- Battery (12V)
 
 ---
 
